@@ -1,4 +1,4 @@
-# Vite × Vanilla JS Starter Template
+# Vite × Vanilla TS Starter Template
 
 ### 環境
 
