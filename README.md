@@ -6,6 +6,8 @@
 - npm: 10.8.2
 - vite: ^7.2.2
 
+- css: scss
+
 ### コマンド
 
 - npm run dev
