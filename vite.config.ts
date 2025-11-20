@@ -7,19 +7,15 @@ const publicDir = resolve(__dirname, "public");
 const srcDir = resolve(__dirname, "src");
 const projectRoot = __dirname;
 
-const BASEPATH = "/aaa/";
+const BASEPATH = "";
 
 // HTMLファイル内のエイリアスを解決するプラグイン
 function htmlAliasPlugin() {
   return {
     name: "html-alias",
     transformIndexHtml(html) {
-      // @src/をbaseパス付きのパスに変換（BASEPATHは既に末尾にスラッシュがあるので、src/を直接結合）
-      html = html.replace(/@src\//g, BASEPATH + "src/");
-      // @public/をbaseパス付きのパスに変換（publicフォルダはbaseパス配下として扱われる）
-      html = html.replace(/@public\//g, BASEPATH);
-      // @/を../に変換（プロジェクトルートへの相対パス）
-      html = html.replace(/@\//g, "../");
+      // /public/を削除（Viteのbase設定が自動的にBASEPATHを追加するため）
+      html = html.replace(/\/public\//g, "/");
       return html;
     },
   };
@@ -33,8 +29,8 @@ export default defineConfig({
     alias: {
       "@/": projectRoot + "/",
       "@src/": srcDir + "/",
-      "@public/": publicDir + "/",
-      "/src": srcDir,
+      "/public/": publicDir + "/",
+      "/src/": srcDir + "/",
       // baseパスが設定されている場合のエイリアス
       [BASEPATH + "src"]: srcDir,
     },
